@@ -24,12 +24,10 @@ import {
   Stack,
 } from "@mui/material";
 import LaunchIcon from "@mui/icons-material/Launch";
-
-/* -------- Local Storage Keys -------- */
+ 
 const LINKS_KEY = "shortener_links_v1";
 const LOGS_KEY = "shortener_logs_v1";
-
-/* -------- Dark Theme -------- */
+ 
 const darkTheme = createTheme({
   palette: {
     mode: "dark",
@@ -38,7 +36,7 @@ const darkTheme = createTheme({
       paper: "#181818",
     },
     primary: {
-      main: "#8f6ed5", // violet for accent on IconButton
+      main: "#8f6ed5",  
     },
     text: {
       primary: "#fff",
@@ -96,8 +94,7 @@ const darkTheme = createTheme({
     }
   },
 });
-
-/* -------- Logger -------- */
+ 
 function addLog(event) {
   const record = {
     id: uuidv4(),
@@ -112,8 +109,7 @@ function addLog(event) {
     console.error("Failed to log:", err);
   }
 }
-
-/* -------- Storage Helpers -------- */
+ 
 function getLinks() {
   try {
     return JSON.parse(localStorage.getItem(LINKS_KEY) || "[]");
@@ -124,8 +120,7 @@ function getLinks() {
 function setLinks(data) {
   localStorage.setItem(LINKS_KEY, JSON.stringify(data));
 }
-
-/* -------- Validation -------- */
+ 
 function checkUrl(value) {
   try {
     const url = new URL(value);
@@ -137,8 +132,7 @@ function checkUrl(value) {
 function checkShortcode(code) {
   return /^[A-Za-z0-9_-]{4,20}$/.test(code || "");
 }
-
-/* -------- Shortcode Generator -------- */
+ 
 function makeShortcode(existing) {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
   let code = "";
@@ -150,8 +144,7 @@ function makeShortcode(existing) {
   } while (existing.some((l) => l.shortcode === code));
   return code;
 }
-
-/* -------- Main App -------- */
+ 
 export default function App() {
   return (
     <ThemeProvider theme={darkTheme}>
@@ -192,8 +185,7 @@ export default function App() {
     </ThemeProvider>
   );
 }
-
-/* -------- Shorten Page -------- */
+ 
 function ShortenPage() {
   const [rows, setRows] = useState([emptyRow()]);
   const [links, setAllLinks] = useState(getLinks());
@@ -403,8 +395,7 @@ function ShortenPage() {
 function emptyRow() {
   return { url: "", validity: "30", shortcode: "" };
 }
-
-/* -------- Redirect Handler -------- */
+ 
 function RedirectHandler() {
   const { shortcode } = useParams();
   const navigate = useNavigate();
@@ -473,8 +464,7 @@ async function captureClick() {
 
   return { timestamp, referrer, userAgent: agent, location };
 }
-
-/* -------- Stats Page -------- */
+ 
 function StatsPage() {
   const [links, setLinksState] = useState(getLinks());
   const [logs, setLogs] = useState(() => {
